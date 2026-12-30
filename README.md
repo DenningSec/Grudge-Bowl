@@ -8,9 +8,10 @@ An over-the-top arcade football game and mascot fight simulator that runs in you
 
 ## Play
 
-1. Download the zip from the newest entry on the [Releases](https://github.com/DenningSec/Grudge-Bowl/releases) page.
-2. Unzip it. On Windows, right-click and choose **Extract All**.
-3. Double-click **Grudge Bowl.html**.
+1. Download **Grudge-Bowl.html** from the newest entry on the [Releases](https://github.com/DenningSec/Grudge-Bowl/releases) page. You can also open [Grudge-Bowl.html](Grudge-Bowl.html) here and click the download button.
+2. Double-click the file. It opens in your web browser.
+
+The whole game is in that one file (about 28 MB). `src/index.html` is the source page and does not work on its own.
 
 There is nothing to install, and it works offline. Use a current version of Chrome or Edge on a computer with a graphics card if you can. If it runs slowly, open **Settings** and lower the graphics quality.
 
@@ -41,7 +42,7 @@ On a phone, drag on the left side to move and use the on-screen buttons.
 
 ## Work on the code
 
-The game is plain JavaScript and [three.js](https://threejs.org), with no packages to install. Open `src/index.html` in a browser to run it from source.
+The game is plain JavaScript and [three.js](https://threejs.org), with no packages to install. Download the whole repository, then open `src/index.html` in a browser to run it from source.
 
 To build the single-file version, install [Node.js](https://nodejs.org) 18 or later and run:
 
@@ -49,10 +50,11 @@ To build the single-file version, install [Node.js](https://nodejs.org) 18 or la
 node tools/build.js
 ```
 
-The result goes in `dist/`.
+This updates `Grudge-Bowl.html`. Commit it together with your source changes.
 
 | Path | What it holds |
 |---|---|
+| `Grudge-Bowl.html` | The complete game in one file, built from `src/` |
 | `src/game.js`, `src/line.js` | Football rules, plays and blocking |
 | `src/sim.js`, `src/show*.js`, `src/cine-*.js` | The battle simulation and the mascot showdown |
 | `src/r3d.js`, `src/stadium.js`, `src/players.js`, `src/anim.js` | 3D football: rendering, stadium, players and animation |
@@ -71,7 +73,7 @@ Versions look like `MAJOR.MINOR.PATCH`, following [Semantic Versioning](https://
 
 The number lives in one place, the [`VERSION`](VERSION) file. To release:
 
-1. In a pull request, change `VERSION` and add a section with the same number to [`CHANGELOG.md`](CHANGELOG.md).
+1. In a pull request, change `VERSION`, add a section with the same number to [`CHANGELOG.md`](CHANGELOG.md), and run `node tools/build.js`.
 2. Merge it into `main`. GitHub then builds the game, tags the commit and publishes the release. A number with a dash is marked as a pre-release.
 
 Merging without changing `VERSION` publishes nothing.

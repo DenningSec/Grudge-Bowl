@@ -47,6 +47,12 @@ a.go:hover,button.go:hover{filter:brightness(1.12)}
 </style>
 </head>
 <body>
+<script>
+// This page needs the other files in src/. If it was downloaded on its own, say so instead of showing dead buttons.
+addEventListener("load",()=>{if(window.THREE&&window.GB&&GB.game)return;const d=document.createElement("div");d.setAttribute("role","alert");
+d.style.cssText="position:fixed;inset:0;z-index:9999;display:grid;place-content:center;gap:12px;padding:24px;background:#050a16;color:#fff;font:18px/1.5 system-ui,sans-serif;text-align:center";
+d.innerHTML='<strong style="font-size:26px">This is only one piece of the game</strong><span>This page needs the other files in the src folder. To play, use the complete version:</span><a style="color:#8fb4ff" href="https://github.com/DenningSec/Grudge-Bowl/blob/main/Grudge-Bowl.html">Get Grudge-Bowl.html</a>';document.body.append(d)});
+</script>
 <div id="tip" hidden role="tooltip"></div>
 
 <style>
