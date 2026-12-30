@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.glb binary
+*.jpg binary
+*.png binary
+# Large generated data: keep it out of diffs and language stats
+src/assets-*.js -diff linguist-generated
+src/mascots/*.js -diff linguist-generated
+src/data.js linguist-generated
+src/fonts.js -diff linguist-generated
+src/three.min.js -diff linguist-vendored
