@@ -19,6 +19,9 @@ jobs:
         run: for f in src/*.js src/mascots/*.js tools/*.js; do node --check "$f" || exit 1; done
       - name: Build
         run: node tools/build.js
+      - name: Check the committed Grudge-Bowl.html matches the source
+        run: |
+          git diff --quiet -- Grudge-Bowl.html || { echo "::error::Run 'node tools/build.js' and commit Grudge-Bowl.html"; exit 1; }
       - name: Check the changelog covers this version
         run: node tools/release-notes.js
 
@@ -47,5 +50,5 @@ jobs:
           # A version with a dash, such as 3.1.0-beta.1, is a pre-release.
           FLAGS=()
           if [[ "$VERSION" == *-* ]]; then FLAGS+=(--prerelease); fi
-          gh release create "$TAG" "dist/Grudge-Bowl-$TAG.zip" \
+          gh release create "$TAG" "dist/Grudge-Bowl-$TAG.zip" Grudge-Bowl.html \
             --target "$GITHUB_SHA" --title "Grudge Bowl $TAG" --notes-file notes.md "${FLAGS[@]}"

@@ -2,7 +2,14 @@
 
 Version numbers follow [Semantic Versioning](https://semver.org). See [Versioning](README.md#versioning) for what each part means here.
 
-## [3.1.0-beta.1] - 2026-12-30
+## [3.1.0-beta.2] - 2026-12-29
+
+### Fixed
+
+- The complete game is now in the repository as one file, `Grudge-Bowl.html`, and is attached to each release. Before, the only HTML file in the repository was the source page, which does nothing when it is downloaded on its own.
+- `src/index.html` now says so when its other files are missing, instead of showing buttons that do nothing.
+
+## [3.1.0-beta.1] - 2026-12-29
 
 The first pre-release on GitHub. Versions before this one were not published here.
 

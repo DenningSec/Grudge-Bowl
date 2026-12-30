@@ -8,3 +8,4 @@ src/mascots/*.js -diff linguist-generated
 src/data.js linguist-generated
 src/fonts.js -diff linguist-generated
 src/three.min.js -diff linguist-vendored
+Grudge-Bowl.html -text -diff linguist-generated
